@@ -1,0 +1,138 @@
+---
+title: Troubleshooting Common Issues
+description: Guidance on resolving frequent problems like 404 errors, configuration issues, and domain accessibility in Wue.
+---
+
+## Diagnosing 404 Errors
+
+When you encounter a `404 page not found` error on `wue.mv`, it typically indicates missing content, misconfigured routing, or domain issues. Start by verifying your URL and browser cache.
+
+<Callout kind="info">
+  Clear your browser cache and cookies first. Use incognito mode to test without extensions interfering.
+</Callout>
+
+Follow these steps to diagnose:
+
+<Steps>
+  <Step title="Verify URL" icon="link">
+    Ensure you use `https://wue.mv` exactly. Check for typos like `wue.com` or extra slashes.
+  </Step>
+  <Step title="Check Network" icon="wifi">
+    Test connectivity with a `ping wue.mv` command.
+  </Step>
+  <Step title="Inspect Browser Console" icon="bug">
+    Open developer tools (`F12`) and review console/network tabs for detailed error messages.
+  </Step>
+</Steps>
+
+## Domain Configuration Fixes
+
+Domain issues often stem from DNS propagation delays or incorrect records. Use these platform-specific checks.
+
+<Tabs>
+  <Tab title="Cloudflare" icon="cloud">
+    Log in to your Cloudflare dashboard.
+
+    ```bash
+    dig wue.mv @1.1.1.1
+    ```
+
+    Verify A records point to your server IP.
+  </Tab>
+  <Tab title="Namecheap" icon="settings">
+    Access Namecheap DNS settings.
+
+    ```bash
+    nslookup wue.mv
+    ```
+
+    Confirm CNAME or A records match your hosting provider.
+  </Tab>
+  <Tab title="GoDaddy" icon="globe">
+    Update DNS in GoDaddy panel.
+
+    ```bash
+    host wue.mv
+    ```
+
+    Propagation takes up to 48 hours.
+  </Tab>
+</Tabs>
+
+## Server Status Checks
+
+Confirm if the issue is server-side by querying endpoints directly.
+
+<CodeGroup tabs="cURL,Node.js,Bash">
+  ```bash
+  curl -I https://wue.mv
+  ```
+  ```javascript
+  const https = require('https');
+  https.get('https://wue.mv', (res) => {
+    console.log('Status:', res.statusCode);
+  });
+  ```
+  ```bash
+  wget --spider https://wue.mv
+  ```
+</CodeGroup>
+
+Look for HTTP `200 OK` or `404 Not Found`. If servers respond but pages fail, check hosting logs.
+
+<Columns cols={2}>
+  <Card title="Uptime Tools" icon="activity" href="https://uptimerobot.com" target="_blank">
+    Monitor `wue.mv` availability.
+  </Card>
+  <Card title="Status Pages" icon="info" href="https://wue.mv/status" cta="Check Now">
+    View real-time server status.
+  </Card>
+</Columns>
+
+## Advanced Troubleshooting
+
+<Expandable title="Check SSL/TLS Certificates" default-open="true">
+  Invalid certificates cause access issues.
+
+  ```bash
+  openssl s_client -connect wue.mv:443 -servername wue.mv
+  ```
+
+  Renew if expired via your provider.
+</Expandable>
+
+<Expandable title="Firewall Rules" default-open="false">
+  Ensure ports `80` and `443` are open.
+
+  ```bash
+  sudo ufw status
+  sudo ufw allow 443/tcp
+  ```
+</Expandable>
+
+## When to Contact Support
+
+If basic checks fail:
+
+| Issue | Action |
+|-------|--------|
+| Persistent 404s | Submit ticket with curl output |
+| DNS not propagating | Provide `dig` results |
+| Server downtime | Share uptime monitor screenshots |
+
+<Callout kind="alert">
+  Contact support at support@wue.mv with logs, timestamps, and screenshots for faster resolution.
+</Callout>
+
+```mermaid
+graph TD
+    A[404 Error] --> B{Check URL & Cache}
+    B -->|No| C[Fix URL]
+    B -->|Yes| D[DNS Check]
+    D -->|Fail| E[Update Records]
+    D -->|Pass| F[Server Ping]
+    F -->|Down| G[Hosting Provider]
+    F -->|Up| H[Contact Support]
+```
+
+Resolve most issues in under 30 minutes using these steps.

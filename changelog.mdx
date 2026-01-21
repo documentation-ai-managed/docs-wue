@@ -1,0 +1,121 @@
+---
+title: Changelog
+description: A history of updates, fixes, and new features for Wue, highlighting improvements to stability and functionality.
+---
+
+## Recent Updates
+
+Stay current with Wue's evolution. You receive automatic notifications for major releases through the dashboard at `https://dashboard.example.com`. Review these updates to understand new capabilities, fixes, and any required actions.
+
+<Columns cols={3}>
+  <Card title="v1.2.0" icon="zap" href="#v120">
+    Enhanced performance and new API endpoints.
+  </Card>
+  <Card title="v1.1.0" icon="settings" href="#v110">
+    Configuration improvements and bug fixes.
+  </Card>
+  <Card title="v1.0.0" icon="rocket" href="#v100">
+    Initial stable release with core features.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Check your current version in the dashboard settings. Update via `npm update wue` or contact support for enterprise deployments.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time dashboard widgets for monitoring `https://api.example.com/metrics`.
+- Introduced webhook support at `https://your-webhook-url.com/webhook` for event notifications.
+
+## Improvements
+
+- Optimized query performance by `>50%` for large datasets.
+- Enhanced error logging with structured JSON output.
+
+## Bug Fixes
+
+- Fixed 404 errors on `wue.mv` subdomains.
+- Resolved authentication timeouts exceeding `{30s}`.
+
+**Backward Compatibility:** All changes maintain full compatibility with v1.1.x. No migration required.
+
+````jsx
+// Before (v1.1.x)
+const metrics = await fetch('https://api.example.com/metrics');
+
+// After (v1.2.0) - with caching
+const metrics = await fetch('https://api.example.com/metrics', { cache: 'force-cache' });
+````
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["bugfix", "improvement"]}>
+
+## Improvements
+
+- Streamlined configuration with environment variable support like `WUE_API_KEY`.
+
+## Bug Fixes
+
+- Patched CORS issues when integrating with `https://dashboard.example.com`.
+- Corrected invalid redirects from auth endpoints at `https://auth.example.com`.
+
+**Backward Compatibility:** Minor version bump ensures seamless upgrades from v1.0.x.
+
+<Steps>
+  <Step title="Update Package" icon="download">
+
+````bash
+npm install wue@1.1.0
+````
+
+  </Step>
+  <Step title="Restart Service" icon="refresh-cw">
+    Restart your Wue instance.
+  </Step>
+</Steps>
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core API at `https://api.example.com` with endpoints for users and data.
+- Basic dashboard integration.
+
+## Breaking Changes
+
+- Updated default port from `{8080}` to `{3000}`. Update your configs accordingly.
+
+**Backward Compatibility:** First stable release. Review migration guide for pre-release users.
+
+</Update>
+
+## Staying Updated
+
+Subscribe to updates via the dashboard. You can also follow release notes on GitHub.
+
+<Tabs>
+  <Tab title="npm" icon="package">
+
+````bash
+npm install wue@latest
+````
+
+  </Tab>
+  <Tab title="Yarn" icon="package">
+
+````bash
+yarn add wue@latest
+````
+
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Test updates in staging before production. Links to [Quickstart](/quickstart) and [Authentication](/authentication) remain unchanged.
+</Callout>

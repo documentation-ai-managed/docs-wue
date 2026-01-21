@@ -1,0 +1,137 @@
+---
+title: Core Features
+description: Explore the main capabilities of Wue, from domain configuration to content management, to understand its full potential once operational.
+---
+
+## Overview
+
+Wue provides essential tools for domain management, content hosting, and error resolution. You configure custom domains, upload content seamlessly, handle common errors like 404s, and navigate an intuitive dashboard. Once set up, these features enable reliable website operation on your `.mv` domain.
+
+<Columns cols={3}>
+  <Card title="Domain Management" icon="globe" href="#domain-setup">
+    Point your domain to Wue servers in minutes.
+  </Card>
+  <Card title="Content Hosting" icon="upload" href="#content-hosting">
+    Host static sites with CDN acceleration.
+  </Card>
+  <Card title="Error Handling" icon="alert-triangle" href="#error-handling">
+    Built-in tools for 404s and redirects.
+  </Card>
+</Columns>
+
+## Domain Setup and Management
+
+Configure your domain quickly to serve content via Wue.
+
+<Steps>
+  <Step title="Add Domain" icon="plus">
+    Log in to the dashboard at `https://dashboard.example.com`. Enter your domain like `yourproject.wue.mv`.
+  </Step>
+  <Step title="Update DNS" icon="settings">
+    Add a CNAME record pointing to `wue-servers.example.com`.
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Click verify. Propagation takes `<5` minutes typically.
+  </Step>
+</Steps>
+
+```mermaid
+graph LR
+    A[Add Domain] --> B[Update DNS]
+    B --> C[Verify]
+    C --> D[Live]
+```
+
+<Callout kind="tip">
+  Use TXT records for advanced verification if needed.
+</Callout>
+
+## Content Hosting Basics
+
+Host static files or dynamic content with multiple methods.
+
+<Tabs>
+  <Tab title="CLI Upload" icon="terminal">
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install -g @wue/cli
+    wue login YOUR_API_KEY
+    wue deploy ./dist
+    ````
+    ````bash
+    yarn global add @wue/cli
+    wue login YOUR_API_KEY
+    wue deploy ./dist
+    ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Git Integration" icon="git-branch">
+    Connect your repo. Wue auto-deploys on push.
+    
+    ```yaml
+    # wue.yml
+    deploy:
+      branch: main
+      dir: build/
+    ```
+  </Tab>
+  <Tab title="API Upload" icon="api">
+    Use the API endpoint.
+    
+    <Request tabs="cURL,JavaScript">
+    ````bash
+    curl -X POST https://api.example.com/v1/projects/{projectId}/deploy \\
+      -H "Authorization: Bearer YOUR_TOKEN" \\
+      -F "files=@dist.zip"
+    ````
+    ````javascript
+    const formData = new FormData();
+    formData.append('files', file);
+    await fetch('https://api.example.com/v1/projects/{projectId}/deploy', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${YOUR_TOKEN}` },
+      body: formData
+    });
+    ````
+    </Request>
+  </Tab>
+</Tabs>
+
+## Error Handling Tools
+
+Wue includes tools for common issues like 404 errors.
+
+<ParamField path="redirects" param-type="array" required="false">
+  Array of `{from: "/old", to: "/new"}` objects for custom redirects.
+</ParamField>
+
+<ParamField header="X-Wue-Error-Page" param-type="string">
+  Custom 404 page path, e.g., `/404.html`.
+</ParamField>
+
+<Expandable title="Advanced Error Config" default-open="false">
+  Set up logging:
+  
+  ```javascript
+  // In your dashboard script
+  window.wueErrors = {
+    logTo: 'https://your-webhook-url.com/webhook',
+    levels: ['404', '500']
+  };
+  ```
+</Expandable>
+
+## User Interface Walkthrough
+
+The dashboard organizes features efficiently.
+
+<Columns cols={2}>
+  <Card title="Projects" icon="folder" horizontal>
+    Manage multiple sites from one view.
+  </Card>
+  <Card title="Analytics" icon="bar-chart" horizontal>
+    View traffic and error stats.
+  </Card>
+</Columns>
+
+Explore settings under the gear icon for DNS, SSL, and custom domains. Use search to find deployments quickly.
